@@ -1,0 +1,20 @@
+{
+  "name_breit": "/img/n1q.webp",
+  "name_breit_schatten": "/img/n1q-r.webp",
+  "name_hoch": "/img/n1h.webp",
+  "name_hoch_schatten": "/img/n1h-r.webp",
+  "name_klein": "/img/ich.webp",
+  "titel_regie_de": "/img/t-regie.webp",
+  "titel_regie_en": "/img/t-directing.webp",
+  "titel_kamera_de": "/img/t-kamera.webp",
+  "titel_kamera_en": "/img/t-camera.webp",
+  "titel_festivals": "/img/t-festivals.webp",
+  "titel_weiteres_de": "/img/t-weiteres.webp",
+  "titel_weiteres_en": "/img/t-more.webp",
+  "stern": "/img/z-stern.webp",
+  "grund_regie": "/img/bogen.jpg",
+  "grund_kamera": "/img/raster.webp",
+  "grund_festivals": "/img/leinen.jpg",
+  "grund_weiteres": "/img/rosa.webp",
+  "grund_kontakt": "/img/punkte.webp"
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Levi Robert Newman</title>
+<meta name="description" content="Levi Robert Newman, Regie, Kamera und Creative Direction für Filmfestivals. Ulm.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Levi Robert Newman">
+<meta property="og:description" content="Regie, Kamera und Creative Direction für Filmfestivals">
+<meta property="og:image" content="https://levirobertnewman.com/img/vorschau.jpg">
+<link rel="icon" href="img/z-stern.webp">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body data-s="0">
+<div class="top"><a class="me" href="#licht" aria-label="Levi Robert Newman, nach oben"><img data-g="name_klein" alt=""></a></div>
+<div class="re"><nav class="nav" aria-label="Szenen"><a href="#kamera">Kamera</a><a href="#regie">Regie</a><a href="#festival">Festivals</a></nav><button type="button" class="sw" data-lang></button><a href="#kontakt">Kontakt</a></div>
+<header class="hero" id="licht">
+  <h1 class="sr">Levi Robert Newman</h1>
+  <canvas aria-hidden="true"></canvas>
+  <button class="ziel" type="button" aria-label="Licht bewegen, auch mit den Pfeiltasten"></button>
+  <div class="leuchte" id="leuchte"><div class="wahl" id="lw" role="group" aria-label="Lampe wählen"></div><button type="button" class="tipp" id="lb" aria-expanded="false" aria-controls="lw" aria-label="Lampe wechseln"></button><div class="note" aria-hidden="true"><span id="ln"></span><img src="img/z-pfeil.webp" alt=""></div></div>
+  <div class="unten"><div class="stift" id="stift"><img class="kringel" src="img/z-kringel.webp" alt=""><button type="button" class="tipp" id="fb" aria-expanded="false" aria-controls="fw" aria-label="Lichtfarbe wechseln"></button><div class="wahl" id="fw" role="group" aria-label="Lichtfarbe wählen"></div></div><div class="rechts"><div class="spr" role="group" aria-label="Sprache / Language"><button type="button" data-l2="de" lang="de">Deutsch</button><button type="button" data-l2="en" lang="en">English</button></div><p id="unter"></p></div></div>
+</header>
+<button class="klappe" type="button" id="klappe" aria-label="Zur nächsten Szene"><span class="arm"></span><span class="un"></span><span class="bd"><span>Szene<span class="sr"> Take <span id="kt">1</span></span></span><b id="kn">1</b><span class="r" id="kr">Kamera</span></span></button>
+<main>
+<section id="kamera" data-n="1" class="sz">
+  <div class="kopf"><h2><img data-g="titel_kamera" alt="Kamera"></h2></div>
+  <h3 class="d zettel">Fotografie</h3>
+  <div class="fotos" id="fotos"></div>
+  <div class="strip mehr" id="mehr" tabindex="0" role="group" aria-label="Weitere Fotos" hidden></div>
+  <h3 class="d zettel dop">DoP Work</h3>
+  <div id="p-kamera"></div>
+</section>
+<section id="regie" data-n="2" class="sz">
+  <img class="feld" src="img/f-gelb.webp" alt="" style="--x:4;--y:0;--X:8;--Y:1"><img class="feld" src="img/f-rot.webp" alt="" style="--x:2;--y:0;--X:6;--Y:0"><img class="feld" src="img/f-hell.webp" alt="" style="--x:5;--y:1;--X:9;--Y:2"><img class="feld" src="img/f-rosa.webp" alt="" style="--x:-1;--y:6;--X:-1;--Y:4"><img class="feld" src="img/f-blau.webp" alt="" style="--x:1;--y:8;--X:13;--Y:12"><img class="feld" src="img/f-gelb.webp" alt="" style="--x:5;--y:9;--X:3;--Y:13"><img class="feld" src="img/f-rot.webp" alt="" style="--x:5;--y:15;--X:12;--Y:19"><img class="feld" src="img/f-hell.webp" alt="" style="--x:0;--y:15;--X:1;--Y:20">
+  <div class="kopf"><h2><img data-g="titel_regie" alt="Regie"></h2><img class="z stern" data-g="stern" alt=""></div>
+  <div id="p-regie"></div>
+</section>
+<section id="festival" data-n="3" class="sz">
+  <div class="kopf"><h2><img data-g="titel_festivals" alt="Festivals"></h2></div>
+  <div class="fest" id="fests"></div>
+</section>
+<section id="weiteres" data-n="4" class="sz">
+  <div class="kopf"><h2><img data-g="titel_weiteres" alt="Weiteres"></h2></div>
+  <div class="set"><h3 class="d">Arbeiten am Set</h3><ul id="jobs"></ul></div>
+</section>
+<section id="kontakt" data-n="5" class="sz"><div class="blatt">
+  <h2><span class="sr">Kontakt</span><span class="z hello" aria-hidden="true"><img src="img/z-h.webp" alt=""><img src="img/z-e.webp" alt=""><img src="img/z-l1.webp" alt=""><img src="img/z-l2.webp" alt=""><img src="img/z-o.webp" alt=""></span></h2>
+  <div class="daten"><a class="mail" id="mail"></a><div class="links"><button type="button" id="copy">Adresse kopieren</button><span id="links" style="display:contents"></span></div></div>
+  <div class="leg"><span id="fuss"></span><details><summary>Impressum</summary><p id="impr"></p></details><details><summary>Datenschutz</summary><p id="dats"></p></details></div>
+</div></section>
+</main>
+<dialog id="view" aria-labelledby="vt"></dialog>
+<dialog id="gross" aria-label="Foto groß"></dialog>
+<noscript><p style="padding:24px;background:#fff">Diese Seite braucht JavaScript. Kontakt: hallo@levirobertnewman.com</p></noscript>
+<script src="seite.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+# Formulare für app.pagescms.org
+media:
+  input: img
+  output: /img
+  categories: [image]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+
+components:
+  projekt:
+    type: object
+    collapsible:
+      collapsed: true
+      summary: "{fields.titel}"
+    fields:
+      - { name: titel, label: Titel, type: string, required: true }
+      - { name: in_produktion, label: "In Produktion (steht dann ganz oben)", type: boolean }
+      - { name: klein, label: "Kleiner zeigen auf der Startseite", type: boolean }
+      - { name: info_de, label: "Kurzinfo Deutsch (jede Zeile einzeln)", type: text }
+      - { name: info_en, label: "Kurzinfo Englisch", type: text }
+      - { name: bild, label: "Filmbild auf der Startseite", type: image, description: "Leer lassen, wenn es noch keins gibt" }
+      - { name: storyboard, label: "Eigenes Storyboard (freiwillig)", type: image, description: "Leer lassen: Die Seite zeichnet es selbst aus dem Filmbild" }
+      - { name: ausschnitt, label: "Bildausschnitt", type: string, description: "Waagerecht und senkrecht, z. B. 50% 50% für die Mitte" }
+      - { name: bild_beschreibung, label: "Bildbeschreibung für Blinde", type: string }
+      - { name: kopfbild, label: "Großes Bild auf der Projektseite", type: image }
+      - { name: video, label: "YouTube-Link zum Film oder Trailer", type: string }
+      - { name: video_text_de, label: "Knopf Deutsch, z. B. Film ansehen, 8 Minuten", type: string }
+      - { name: video_text_en, label: "Knopf Englisch", type: string }
+      - { name: text_de, label: "Text Deutsch (Leerzeile = neuer Absatz)", type: text }
+      - { name: text_en, label: "Text Englisch", type: text }
+      - name: credits
+        label: "Credits (Produktion, Regie, Buch, Kamera, Postproduktion, Cast, Firmen)"
+        type: object
+        list: true
+        fields:
+          - { name: rolle_de, label: "Aufgabe Deutsch", type: string }
+          - { name: rolle_en, label: "Aufgabe Englisch", type: string }
+          - { name: name, label: Name, type: string }
+      - name: preise
+        label: "Preise und Festivals (Kasten auf der Projektseite)"
+        type: object
+        list: true
+        fields:
+          - { name: wo, label: "Preis oder Festival mit Jahr", type: string }
+          - { name: was_de, label: "Was Deutsch, z. B. Gewonnen: Bester Schnitt", type: text }
+          - { name: was_en, label: "Was Englisch", type: text }
+      - name: lorbeeren
+        label: "Lorbeeren (schwarz, ohne Hintergrund)"
+        type: object
+        list: true
+        fields:
+          - { name: bild, label: Bild, type: image }
+          - { name: beschreibung, label: "Beschreibung für Blinde", type: string }
+      - { name: lorbeeren_auf_titelbild, label: "Lorbeeren auch auf dem Bild der Startseite zeigen", type: boolean, description: "Am besten dort, wo das Bild hell ist" }
+      - { name: lorbeeren_position, label: "Lorbeeren: Ecke oben", type: select, options: { values: [rechts, links] } }
+      - name: links
+        label: "Weitere Links, z. B. Behind the Scenes"
+        type: object
+        list: true
+        fields:
+          - { name: text_de, label: "Text Deutsch", type: string }
+          - { name: text_en, label: "Text Englisch", type: string }
+          - { name: url, label: Link, type: string }
+      - { name: bilder, label: "Behind the Scenes oder Szenenbilder", type: image, options: { multiple: true } }
+      - { name: bilder_fotograf, label: "Fotograf der Bilder (freiwillig)", type: string }
+
+content:
+  - name: projekte
+    label: Projekte
+    type: file
+    path: inhalt/projekte.json
+    format: json
+    fields:
+      - { name: kamera, label: "Szene 1: Kamera", component: projekt, list: true }
+      - { name: regie, label: "Szene 2: Regie", component: projekt, list: true }
+  - name: fotos
+    label: Fotografie
+    type: file
+    path: inhalt/fotos.json
+    format: json
+    fields:
+      - name: fotos
+        label: Fotos
+        type: object
+        list: true
+        fields:
+          - { name: bild, label: Foto, type: image }
+          - { name: beschreibung, label: "Beschreibung für Blinde", type: string }
+          - { name: klein, label: "Klein in der Reihe unten zeigen", type: boolean }
+  - name: festivals
+    label: Festivals
+    type: file
+    path: inhalt/festivals.json
+    format: json
+    fields:
+      - name: festivals
+        label: "Szene 3: Festivals"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: info_de, label: "Kurzinfo Deutsch", type: text }
+          - { name: info_en, label: "Kurzinfo Englisch", type: text }
+          - { name: link, label: "Link zum Festival (freiwillig)", type: string }
+          - name: bilder
+            label: Bilder
+            type: object
+            list: true
+            fields:
+              - { name: bild, label: Bild, type: image }
+              - { name: beschreibung, label: "Beschreibung für Blinde", type: string }
+  - name: set
+    label: "Weiteres: Arbeiten am Set"
+    type: file
+    path: inhalt/set.json
+    format: json
+    fields:
+      - name: jobs
+        label: "Jobs (sortieren sich nach Jahr)"
+        type: object
+        list: true
+        collapsible: { collapsed: true, summary: "{fields.titel}" }
+        fields:
+          - { name: jahr, label: Jahr, type: number }
+          - { name: titel, label: Titel, type: string }
+          - { name: de, label: "Art und Aufgabe Deutsch", type: string }
+          - { name: en, label: "Art und Aufgabe Englisch", type: string }
+  - name: seite
+    label: "Kontakt, Links, Impressum"
+    type: file
+    path: inhalt/seite.json
+    format: json
+    fields:
+      - { name: untertitel_de, label: "Untertitel Startseite Deutsch", type: text }
+      - { name: untertitel_en, label: "Untertitel Startseite Englisch", type: text }
+      - { name: lampe_notiz_de, label: "Notiz an der Lampe Deutsch (leer = weg)", type: text }
+      - { name: lampe_notiz_en, label: "Notiz an der Lampe Englisch", type: text }
+      - { name: email, label: E-Mail, type: string }
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - { name: text, label: Text, type: string }
+          - { name: url, label: Link, type: string }
+      - { name: fusszeile, label: Fußzeile, type: string }
+      - { name: impressum, label: Impressum, type: text }
+      - { name: datenschutz, label: Datenschutz, type: text }
+  - name: grafiken
+    label: "Grafiken und Hintergründe"
+    type: file
+    path: inhalt/grafiken.json
+    format: json
+    fields:
+      - { name: name_breit, label: "Name Startseite, Computer", type: image }
+      - { name: name_breit_schatten, label: "Name Startseite, Computer: was Schatten wirft (weiß auf schwarz)", type: image }
+      - { name: name_hoch, label: "Name Startseite, Handy", type: image }
+      - { name: name_hoch_schatten, label: "Name Startseite, Handy: was Schatten wirft", type: image }
+      - { name: name_klein, label: "Kleiner Name oben links (weiß, ohne Hintergrund)", type: image }
+      - { name: titel_regie_de, label: "Titel Regie", type: image }
+      - { name: titel_regie_en, label: "Titel Directing", type: image }
+      - { name: titel_kamera_de, label: "Titel Kamera", type: image }
+      - { name: titel_kamera_en, label: "Titel Camera", type: image }
+      - { name: titel_festivals, label: "Titel Festivals", type: image }
+      - { name: titel_weiteres_de, label: "Titel Weiteres", type: image }
+      - { name: titel_weiteres_en, label: "Titel More", type: image }
+      - { name: stern, label: Stern, type: image }
+      - { name: grund_regie, label: "Hintergrund Regie", type: image }
+      - { name: grund_kamera, label: "Hintergrund Kamera", type: image }
+      - { name: grund_festivals, label: "Hintergrund Festivals", type: image }
+      - { name: grund_weiteres, label: "Hintergrund Weiteres", type: image }
+      - { name: grund_kontakt, label: "Hintergrund Kontakt", type: image }

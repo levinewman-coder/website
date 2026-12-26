@@ -1,0 +1,58 @@
+{
+  "jobs": [
+    {
+      "jahr": 2026,
+      "titel": "Holidays",
+      "de": "Kinospielfilm, Schnittassistenz",
+      "en": "Feature film, assistant editor"
+    },
+    {
+      "jahr": 2026,
+      "titel": "Downgrade, ZDF",
+      "de": "Miniserie, DIT-Assistenz",
+      "en": "Mini-series, DIT assistant"
+    },
+    {
+      "jahr": 2026,
+      "titel": "Die Mücke",
+      "de": "Kurzspielfilm, 1. Regieassistenz",
+      "en": "Short film, 1st assistant director"
+    },
+    {
+      "jahr": 2026,
+      "titel": "O/Dailies, The Pick-Up Shot",
+      "de": "Imagefilm, 1. Aufnahmeleitung",
+      "en": "Corporate film, location manager"
+    },
+    {
+      "jahr": 2025,
+      "titel": "Mercedes, The Assistance",
+      "de": "Werbefilm, Data Wrangler",
+      "en": "Commercial, data wrangler"
+    },
+    {
+      "jahr": 2025,
+      "titel": "WaPo Bodensee",
+      "de": "Serie, Schnittassistenz",
+      "en": "Series, assistant editor"
+    },
+    {
+      "jahr": 2025,
+      "titel": "BMW Panoramic iDrive, CES",
+      "de": "Event-Doku, 1. Kameraassistenz",
+      "en": "Event documentary, 1st assistant camera"
+    },
+    {
+      "jahr": 2024,
+      "titel": "Rewe, Weihnachten",
+      "de": "Werbefilm, DIT-Assistenz",
+      "en": "Commercial, DIT assistant"
+    },
+    {
+      "jahr": 2024,
+      "titel": "Porsche, Chronograph 1",
+      "de": "Werbefilm, DIT-Assistenz",
+      "en": "Commercial, DIT assistant"
+    }
+  ]
+}

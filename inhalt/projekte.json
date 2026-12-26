@@ -1,0 +1,386 @@
+{
+  "kamera": [
+    {
+      "titel": "Filmfestival Spot",
+      "in_produktion": false,
+      "klein": false,
+      "info_de": "U30 Shortmood Festival, 2025\nKamera",
+      "info_en": "U30 Shortmood Festival, 2025\nCinematographer",
+      "bild": "/img/spot1.jpg",
+      "ausschnitt": "50% 50%",
+      "bild_beschreibung": "Eine junge Frau im roten Poloshirt sitzt nachts am Laptop",
+      "storyboard": "/img/spot1-s.webp",
+      "kopfbild": "/img/spot4.jpg",
+      "video": "https://www.youtube.com/watch?v=wdYHNKGl9h0",
+      "video_text_de": "Spot ansehen, 1:15 Minuten",
+      "video_text_en": "Watch the spot, 1:15 minutes",
+      "text_de": "Der Trailer für das U30 Shortmood Festival 2025.",
+      "text_en": "The trailer for the U30 Shortmood Festival 2025.",
+      "credits": [
+        {
+          "rolle_de": "Produktion",
+          "rolle_en": "Production",
+          "name": "Luis Wilhelm, Manfred Strack, Levi Robert Newman"
+        },
+        {
+          "rolle_de": "Regie und Buch",
+          "rolle_en": "Directed and written by",
+          "name": "Merlin Fahrbach"
+        },
+        {
+          "rolle_de": "Kamera",
+          "rolle_en": "Camera",
+          "name": "Levi Robert Newman"
+        },
+        {
+          "rolle_de": "Postproduktion",
+          "rolle_en": "Post-production",
+          "name": "Kaleb Sarva, Manfred Strack, Levi Robert Newman"
+        },
+        {
+          "rolle_de": "Cast",
+          "rolle_en": "Cast",
+          "name": "Sara Kloiber"
+        },
+        {
+          "rolle_de": "Firmen",
+          "rolle_en": "Companies",
+          "name": "Stickman Productions, Awesome Pixels, AV Medien, Kulturhaus Schwanen"
+        }
+      ],
+      "links": [
+        {
+          "text_de": "Behind the Scenes auf Instagram",
+          "text_en": "Behind the scenes on Instagram",
+          "url": "https://www.instagram.com/p/DclNj0igkgX/"
+        }
+      ],
+      "bilder": [
+        "/img/spot6.webp",
+        "/img/spot5.webp",
+        "/img/spot-bts1.webp",
+        "/img/spot-bts2.webp"
+      ]
+    },
+    {
+      "titel": "Der Musterschüler",
+      "in_produktion": false,
+      "klein": false,
+      "info_de": "Kurzfilm, 2026\nKamera und Schnitt",
+      "info_en": "Short film, 2026\nCinematographer and editor",
+      "bild": "/img/muster1.jpg",
+      "ausschnitt": "45% 50%",
+      "bild_beschreibung": "Eine Frau mit runder Brille sitzt lachend mit einer Tasse am Tisch",
+      "storyboard": "/img/muster1-s.webp",
+      "kopfbild": "/img/muster3.jpg",
+      "video": "https://www.youtube.com/watch?v=jVtBLhQs9Rk",
+      "video_text_de": "Film ansehen, 6 Minuten",
+      "video_text_en": "Watch the film, 6 minutes",
+      "text_de": "Nicht jeder „Problemschüler“ ist ein Problem.",
+      "text_en": "Not every “problem student” is a problem.",
+      "credits": [
+        {
+          "rolle_de": "Regie und Buch",
+          "rolle_en": "Directed and written by",
+          "name": "Manfred Strack, Sebastian Joachim Endel"
+        },
+        {
+          "rolle_de": "Kamera",
+          "rolle_en": "Camera",
+          "name": "Levi Robert Newman"
+        },
+        {
+          "rolle_de": "Postproduktion",
+          "rolle_en": "Post-production",
+          "name": "Levi Robert Newman"
+        },
+        {
+          "rolle_de": "Cast",
+          "rolle_en": "Cast",
+          "name": "Nicole Demel, Eva Newman, Til Walter"
+        },
+        {
+          "rolle_de": "Firmen",
+          "rolle_en": "Companies",
+          "name": "Stickman Productions, Awesome Pixels"
+        }
+      ],
+      "links": [
+        {
+          "text_de": "Reel auf Instagram",
+          "text_en": "Reel on Instagram",
+          "url": "https://www.instagram.com/reel/Da0idlJiHTq/"
+        }
+      ],
+      "bilder": [
+        "/img/muster1.jpg",
+        "/img/muster3.jpg"
+      ]
+    },
+    {
+      "titel": "Wir gegen die Welt",
+      "in_produktion": true,
+      "klein": false,
+      "info_de": "Kurzfilm in Gebärdensprache\nKamera\nIn Postproduktion",
+      "info_en": "Short film in sign language\nCinematographer\nIn post-production",
+      "bild": "/img/welt.webp",
+      "ausschnitt": "50% 50%",
+      "bild_beschreibung": "Zwei Hände berühren sich vor dunkelgrünem Grund, darüber der Titel Wir gegen die Welt",
+      "storyboard": "/img/welt-s.webp",
+      "kopfbild": "/img/welt-k.webp",
+      "video": "",
+      "video_text_de": "",
+      "video_text_en": "",
+      "text_de": "Frida ist gehörlos und will den Führerschein machen. Ihr Partner Peter dolmetscht für sie. Als die Bürokratie dazwischenkommt, muss sie lernen, ihren Weg auch ohne ihn zu gehen.\n\nGedreht im Oktober 2026 in Deutscher Gebärdensprache und Deutsch.",
+      "text_en": "Frida is deaf and wants to get her driving licence. Her partner Peter interprets for her. When bureaucracy gets in the way, she has to learn to find her own path without him.\n\nShot in October 2026 in German Sign Language and German.",
+      "credits": [
+        {
+          "rolle_de": "Regie und Buch",
+          "rolle_en": "Directed and written by",
+          "name": "Merlin Fahrbach"
+        },
+        {
+          "rolle_de": "Kamera",
+          "rolle_en": "Camera",
+          "name": "Levi Robert Newman"
+        },
+        {
+          "rolle_de": "Schnitt",
+          "rolle_en": "Editing",
+          "name": "Corn Baum"
+        },
+        {
+          "rolle_de": "Firmen",
+          "rolle_en": "Companies",
+          "name": "Stickman Productions, Awesome Pixels"
+        }
+      ],
+      "links": [],
+      "bilder": [
+        "/img/welt-bts2.webp",
+        "/img/welt-bts4.webp",
+        "/img/welt-bts1.webp",
+        "/img/welt-bts3.webp"
+      ],
+      "bilder_fotograf": "Julia Basmann"
+    }
+  ],
+  "regie": [
+    {
+      "titel": "Assessment Center",
+      "in_produktion": false,
+      "klein": false,
+      "info_de": "Kurzfilm, 2026\nRegie und Schnitt\nJugendfilmpreis BW, Bester Schnitt",
+      "info_en": "Short film, 2026\nDirector and editor\nJugendfilmpreis BW, Best Editing",
+      "bild": "/img/ac.webp",
+      "ausschnitt": "50% 50%",
+      "bild_beschreibung": "Eine Frau sitzt am Schreibtisch und tippt sich an die Nase",
+      "storyboard": "/img/ac-s.webp",
+      "kopfbild": "/img/ac.webp",
+      "video": "https://www.youtube.com/watch?v=IZgiOZCQFmM",
+      "video_text_de": "Teaser ansehen, 30 Sekunden",
+      "video_text_en": "Watch the teaser, 30 seconds",
+      "text_de": "Zeno hat sein erstes Vorstellungsgespräch. Doch statt der üblichen Fragen erwartet ihn eine exzentrische Chefin, die auch gleich seine ganze Familie und seinen alten Lehrer eingeladen hat.\n\nEine absurde Komödie darüber, wie oft wir uns unterschätzen und warum man der inneren Stimme nicht alles glauben sollte.\n\nPremiere war am 24. Juli 2026 im Ehinger Kino.",
+      "text_en": "Zeno has his first job interview. But instead of the usual questions he meets an eccentric boss who has also invited his entire family and a former teacher.\n\nAn absurd comedy about how often we underestimate ourselves, and why the inner voice is not always worth listening to.\n\nIt premiered on 24 July 2026 at the cinema in Ehingen.",
+      "credits": [
+        {
+          "rolle_de": "Produktion",
+          "rolle_en": "Production",
+          "name": "Luis Wilhelm, Levi Robert Newman"
+        },
+        {
+          "rolle_de": "Regie",
+          "rolle_en": "Directing",
+          "name": "Levi Robert Newman"
+        },
+        {
+          "rolle_de": "Buch",
+          "rolle_en": "Written by",
+          "name": "Merlin Fahrbach, Manfred Strack"
+        },
+        {
+          "rolle_de": "Kamera",
+          "rolle_en": "Camera",
+          "name": "Alex Bendak"
+        },
+        {
+          "rolle_de": "Postproduktion",
+          "rolle_en": "Post-production",
+          "name": "Levi Robert Newman"
+        },
+        {
+          "rolle_de": "Cast",
+          "rolle_en": "Cast",
+          "name": "Jennifer Siemann, Luis Wilhelm, Manfred Strack, Hugo Ziegler, Katja Wagner, Joannis Vamvakas, Natalie Mayerhofer, Christian Streit"
+        },
+        {
+          "rolle_de": "Firmen",
+          "rolle_en": "Companies",
+          "name": "Stickman Productions, Awesome Pixels, ELF-a Musik, Central Center Kino Ehingen"
+        }
+      ],
+      "links": [
+        {
+          "text_de": "Behind the Scenes, Tag 1",
+          "text_en": "Behind the scenes, day 1",
+          "url": "https://www.youtube.com/watch?v=MM69ZSxArAM"
+        },
+        {
+          "text_de": "Behind the Scenes, Tag 2",
+          "text_en": "Behind the scenes, day 2",
+          "url": "https://www.youtube.com/watch?v=kriXgZjnFfs"
+        },
+        {
+          "text_de": "Beitrag auf Instagram",
+          "text_en": "Post on Instagram",
+          "url": "https://www.instagram.com/p/Df_2qycqJzm/"
+        }
+      ],
+      "bilder": [
+        "/img/ac-1.webp",
+        "/img/ac-2.webp",
+        "/img/ac-3.webp",
+        "/img/ac-4.webp"
+      ],
+      "lorbeeren": [
+        {
+          "bild": "/img/lor-jufi-schnitt.webp",
+          "beschreibung": "Jugendfilmpreis BW 2026: Bester Schnitt"
+        },
+        {
+          "bild": "/img/lor-jufi.webp",
+          "beschreibung": "Jugendfilmpreis BW 2026: Official Selection"
+        },
+        {
+          "bild": "/img/lor-schulterblick.webp",
+          "beschreibung": "Schulterblick Filmfestival 2026: Official Selection"
+        },
+        {
+          "bild": "/img/lor-oberschwaben.webp",
+          "beschreibung": "Kurzfilmtour Oberschwaben 2026: Official Selection"
+        }
+      ],
+      "lorbeeren_auf_titelbild": true,
+      "preise": [
+        {
+          "wo": "Jugendfilmpreis BW 2026",
+          "was_de": "Gewonnen: Bester Schnitt\nNominiert: Bester Film, Bestes Schauspiel, Bestes Setdesign",
+          "was_en": "Won: Best Editing\nNominated: Best Film, Best Acting, Best Set Design"
+        },
+        {
+          "wo": "Schulterblick Filmfestival 2026",
+          "was_de": "Official Selection",
+          "was_en": "Official Selection"
+        },
+        {
+          "wo": "Kurzfilmtour Oberschwaben 2026",
+          "was_de": "Official Selection",
+          "was_en": "Official Selection"
+        }
+      ],
+      "lorbeeren_position": "rechts"
+    },
+    {
+      "titel": "Paulaner Spezi",
+      "in_produktion": true,
+      "klein": true,
+      "info_de": "Spec Ad\nRegie\nIn Produktion",
+      "info_en": "Spec ad\nDirector\nIn production",
+      "bild": "/img/spezi.webp",
+      "ausschnitt": "50% 50%",
+      "bild_beschreibung": "Abstrakte Zeichnung: Ringe in Gelb, Orange, Rot, Pink und Violett mit aufsteigenden Bläschen",
+      "storyboard": "/img/spezi-s.webp",
+      "kopfbild": "/img/spezi.webp",
+      "video": "",
+      "video_text_de": "",
+      "video_text_en": "",
+      "text_de": "Spec Ad in Produktion.",
+      "text_en": "Spec ad in production.",
+      "credits": [
+        {
+          "rolle_de": "Produktion",
+          "rolle_en": "Production",
+          "name": "Michael Müller"
+        },
+        {
+          "rolle_de": "Regie",
+          "rolle_en": "Directing",
+          "name": "Alexander Bendak, Levi Robert Newman"
+        },
+        {
+          "rolle_de": "Kamera",
+          "rolle_en": "Camera",
+          "name": "Michael Müller"
+        }
+      ],
+      "links": [],
+      "bilder": []
+    },
+    {
+      "titel": "Loslassen",
+      "in_produktion": false,
+      "klein": false,
+      "info_de": "Kurzfilm, 2024\nRegie\nSchülermedienpreis BW, 2. Platz",
+      "info_en": "Short film, 2024\nDirector\nSchülermedienpreis BW, 2nd place",
+      "bild": "/img/los1.jpg",
+      "ausschnitt": "58% 50%",
+      "bild_beschreibung": "Ein junger Mann in Lederjacke vor einer verschneiten Allee",
+      "storyboard": "/img/los1-s.webp",
+      "kopfbild": "/img/los2.jpg",
+      "video": "https://www.youtube.com/watch?v=yal81aQDaJo",
+      "video_text_de": "Film ansehen, 8 Minuten",
+      "video_text_en": "Watch the film, 8 minutes",
+      "text_de": "Erik und Theo sind beste Freunde. Sie müssen lernen, mit Trauer, Einsamkeit und Tod umzugehen.\n\nDer Debütfilm entstand an Wochenenden im Winter 2023. Premiere war am 22. März 2024 im Ehinger Kino.",
+      "text_en": "Erik and Theo are best friends. They have to learn how to live with grief, loneliness and death.\n\nThis debut was shot on weekends in the winter of 2023. It premiered on 22 March 2024 at the cinema in Ehingen.",
+      "credits": [
+        {
+          "rolle_de": "Regie",
+          "rolle_en": "Directing",
+          "name": "Levi Robert Newman"
+        },
+        {
+          "rolle_de": "Buch",
+          "rolle_en": "Written by",
+          "name": "Levi Robert Newman, Niklas Feller, Luis Wilhelm, Maximilian Renske"
+        },
+        {
+          "rolle_de": "Kamera",
+          "rolle_en": "Camera",
+          "name": "Levi Robert Newman, Manfred Strack, Peter Kneer"
+        },
+        {
+          "rolle_de": "Cast",
+          "rolle_en": "Cast",
+          "name": "Luis Wilhelm, Linus Herrlinger"
+        }
+      ],
+      "links": [
+        {
+          "text_de": "Trailer",
+          "text_en": "Trailer",
+          "url": "https://www.youtube.com/watch?v=PDkXfH44ubk"
+        }
+      ],
+      "bilder": [
+        "/img/los3.jpg",
+        "/img/los4.webp",
+        "/img/los5.jpg"
+      ],
+      "lorbeeren": [
+        {
+          "bild": "/img/lor-smp.webp",
+          "beschreibung": "2. Platz beim Schülermedienpreis Baden-Württemberg 2024"
+        }
+      ],
+      "lorbeeren_auf_titelbild": true,
+      "preise": [
+        {
+          "wo": "Schülermedienpreis Baden-Württemberg 2024",
+          "was_de": "2. Platz",
+          "was_en": "2nd place"
+        }
+      ],
+      "lorbeeren_position": "links"
+    }
+  ]
+}

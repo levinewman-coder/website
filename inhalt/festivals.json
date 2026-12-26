@@ -1,0 +1,36 @@
+{
+  "festivals": [
+    {
+      "name": "Stickman Festival",
+      "info_de": "Creative Director\nEhingen und Ulm, seit 2024",
+      "info_en": "Creative director\nEhingen and Ulm, since 2024",
+      "link": "https://stickman-productions.com/",
+      "bilder": [
+        {
+          "bild": "/img/f12.webp",
+          "beschreibung": "Zwei Zuschauer im Licht der Leinwand, dahinter der volle Kinosaal"
+        },
+        {
+          "bild": "/img/f8.webp",
+          "beschreibung": "Festivalplakat auf einer Wand voller Unterschriften"
+        },
+        {
+          "bild": "/img/f7.webp",
+          "beschreibung": "Das Team nebeneinander auf dem roten Teppich"
+        }
+      ]
+    },
+    {
+      "name": "IFFU Ulm",
+      "info_de": "Erste Ausgabe, Oktober 2026",
+      "info_en": "First edition, October 2026",
+      "link": "",
+      "bilder": [
+        {
+          "bild": "/img/iffu1.jpg",
+          "beschreibung": "Begrüßung auf der Bühne beim Themenabend Albanien, 8. Oktober 2026"
+        }
+      ]
+    }
+  ]
+}
