@@ -18,7 +18,8 @@
           "bild": "/img/f7.webp",
           "beschreibung": "Das Team nebeneinander auf dem roten Teppich"
         }
-      ]
+      ],
+      "fotograf": "Stickman Productions"
     },
     {
       "name": "IFFU Ulm",
@@ -30,7 +31,8 @@
           "bild": "/img/iffu1.jpg",
           "beschreibung": "Begrüßung auf der Bühne beim Themenabend Albanien, 8. Oktober 2026"
         }
-      ]
+      ],
+      "fotograf": "Stickman Productions"
     }
   ]
 }

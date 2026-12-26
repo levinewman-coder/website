@@ -232,3 +232,5 @@ dd{overflow-wrap:anywhere}
 
 /* Computer: Name oben links auf einem Zettel wie das Menü, damit er über Bildern lesbar bleibt */
 @media(min-width:1000px){body:not([data-s="0"]) .top{mix-blend-mode:normal}.top{padding-top:16px}body:not([data-s="0"]) .me{padding:7px 12px 6px;margin-left:-12px;background:#fafaf7;clip-path:polygon(1% 4%,99% 0,100% 95%,0 100%)}body:not([data-s="0"]) .me img{filter:brightness(0)}}
+/* Bildnachweis bei den Festivals */
+.fe .fg{grid-column:1/-1;font-size:16px;line-height:1.4;opacity:.85}

@@ -106,6 +106,7 @@ content:
           - { name: info_de, label: "Kurzinfo Deutsch", type: text }
           - { name: info_en, label: "Kurzinfo Englisch", type: text }
           - { name: link, label: "Link zum Festival (freiwillig)", type: string }
+          - { name: fotograf, label: "Fotograf der Bilder", type: string }
           - name: bilder
             label: Bilder
             type: object
