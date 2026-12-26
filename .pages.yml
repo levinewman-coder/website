@@ -149,6 +149,7 @@ content:
           - { name: text, label: Text, type: string }
           - { name: url, label: Link, type: string }
       - { name: fusszeile, label: Fußzeile, type: string }
+      - { name: zaehler, label: "Besucherzähler: GoatCounter-Code (leer = aus)", type: string }
       - { name: impressum, label: Impressum, type: text }
       - { name: datenschutz, label: Datenschutz, type: text }
   - name: grafiken
