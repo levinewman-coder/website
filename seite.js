@@ -96,6 +96,10 @@ const program=(c,fs)=>{const gl=c.getContext('webgl2',{antialias:false,preserveD
   gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);const U={};return{gl,u:n=>U[n]??=gl.getUniformLocation(P,n)}};
 const hero=$('licht'),hc=hero.querySelector('canvas'),lamp=hero.querySelector('.ziel');
+/* Handy: Klappt die Browserleiste beim Scrollen ein, bleibt alles gleich groß. Neu gemessen wird nur beim Drehen */
+let VH=innerHeight;{const tast=matchMedia('(hover:none)').matches;let b=innerWidth;
+  const fest=()=>{hero.style.height='';VH=innerHeight;if(tast){hero.style.height=hero.getBoundingClientRect().height+'px';document.documentElement.style.setProperty('--vh',VH/100+'px')}};
+  fest();addEventListener('resize',()=>{if(!tast)VH=innerHeight;else if(innerWidth!==b){b=innerWidth;fest();setTimeout(fest,350)}})}
 /* Geknittertes Papier (Höhenkarte W), Zeichnung I liegt darauf, Ausschnitte T stehen vor. Q = Quelle, L = Ziel des Lichts */
 const H=program(hc,`#version 300 es
 precision highp float;out vec4 o;uniform sampler2D T,W,I;uniform vec2 R,L,S;uniform vec3 K;uniform float D,Z;uniform int M;uniform vec3 B,E;
@@ -163,7 +167,7 @@ if(!H)hero.classList.add('nogl');
 
 /* ================= SCROLL: Skizze wird Film, Klappe ================= */
 const kl=$('klappe'),secs=[hero,...A('main>section[data-n]')],takes=[0,0,0,0,0,0];let cur=-1,tm=0,tick=0;
-const scroll=()=>{tick=0;const vh=innerHeight;
+const scroll=()=>{tick=0;const vh=VH;
   for(const s of sbs){const r=s.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;const m=r.top+r.height/2,e=Math.max(vh*.30,r.height/2+vh*.07),t=Math.min(1,Math.max(0,(e+vh*.26-m)/(vh*.26)));{const w=still?+(t>.4):t*t*(3-2*t);s.style.setProperty('--w',w.toFixed(4));s.style.setProperty('--rv',w>.995?'hidden':'visible')}}
   let n=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.55)n=i});if(n===cur)return;const erst=cur<0;cur=n;document.body.dataset.s=n;if(!n)return;
   takes[n]++;kl.classList.remove('hit');void kl.offsetWidth;kl.classList.add('hit');clearTimeout(tm);tm=setTimeout(()=>{$('kn').textContent=n;$('kr').textContent=szenen[n];merk.delete($('kr').firstChild);sprich($('klappe'));$('kt').textContent=takes[n]},still||erst?0:200)};

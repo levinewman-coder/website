@@ -114,8 +114,8 @@ dialog::backdrop{background:#000}
 dialog[open]{animation:auf .45s cubic-bezier(.2,.8,.2,1)}@keyframes auf{from{clip-path:inset(12% 6% 12% 6%)}to{clip-path:inset(0)}}
 .dt{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:0 var(--g);height:0}.dt button{height:44px;margin-top:10px;padding:0 14px;font-weight:600;background:#facc16;color:#16171a;clip-path:polygon(2% 6%,98% 0,100% 94%,0 100%)}
 .film{display:block;position:relative;background:#000}
-.film img{width:100%;height:min(82vh,56.25vw);object-fit:cover;object-position:50% 68%}
-.film iframe{display:block;width:100%;height:min(82vh,56.25vw);border:0}
+.film img{width:100%;height:min(calc(82*var(--vh,1vh)),56.25vw);object-fit:cover;object-position:50% 68%}
+.film iframe{display:block;width:100%;height:min(calc(82*var(--vh,1vh)),56.25vw);border:0}
 .film .pl{position:absolute;left:var(--g);bottom:20px;display:flex;align-items:center;gap:12px;min-height:50px;padding:0 20px 0 16px;background:#facc16;color:#16171a;font-weight:600;clip-path:polygon(1% 5%,99% 0,100% 95%,0 100%)}
 .film .pl::before{content:"";border:8px solid transparent;border-left:13px solid;border-right:0}
 .in{padding:clamp(28px,4vw,60px) var(--g) clamp(40px,6vw,90px)}.in h2{font-size:clamp(44px,8vw,132px)}
@@ -170,7 +170,7 @@ body:not([data-s="0"]) .re :is(a,button){background:#fafaf7;color:#16171a;clip-p
  [data-s="1"] .nav a:nth-child(1),[data-s="2"] .nav a:nth-child(2),[data-s="3"] .nav a:nth-child(3){background:#facc16!important}
  /* Storyboard-Bogen: links das Bild, rechts die Notizen, jede zweite Reihe gespiegelt */
 .reihe{display:flex;align-items:flex-end}.reihe.dreh{flex-direction:row-reverse}.reihe+.reihe{margin-top:clamp(80px,8vw,150px)}
- .p{flex:none;width:min(64%,calc(74vh*var(--ar,1.5)))}
+ .p{flex:none;width:min(64%,calc(74*var(--vh,1vh)*var(--ar,1.5)))}
  .zt,.dreh .zt{width:max-content;min-width:0;max-width:min(42%,600px);margin:0 0 clamp(26px,3vw,56px) clamp(-120px,-6.5vw,-64px)}.dreh .zt{margin:0 clamp(-120px,-6.5vw,-64px) clamp(26px,3vw,56px) 0}
  .reihe.nur .zt{margin:0 0 0 8%}.reihe.nur.dreh .zt{margin:0 8% 0 0}
  .ti{grid-template-columns:minmax(0,1fr);padding:42px 40px 30px 34px!important}
@@ -187,7 +187,7 @@ body:not([data-s="0"]) .re :is(a,button){background:#fafaf7;color:#16171a;clip-p
  .hello{height:clamp(150px,16vw,300px)}.mail{font-size:clamp(20px,2.05vw,38px)}
  .klappe{width:clamp(92px,7vw,118px)}
  .unten{bottom:34px}
- .in{display:block}.film img{height:min(78vh,56.25vw)}
+ .in{display:block}.film img{height:min(calc(78*var(--vh,1vh)),56.25vw)}
 }
 
 /* Preise: Lorbeeren auf dem Titelbild und Kasten auf der Projektseite */
@@ -202,7 +202,7 @@ dd{overflow-wrap:anywhere}
 .sb .lb.links{right:auto;left:13.2%}.sb .lb.eins{grid-template-columns:1fr;width:20%}
 /* Kleineres Titelbild */
 .reihe.klein .p{width:64%}.reihe.klein.dreh .p{margin-left:auto}
-@media(min-width:1000px){.reihe.klein .p{width:min(38%,calc(46vh*var(--ar,1.5)))}.reihe.klein.dreh .p{margin-left:0}}
+@media(min-width:1000px){.reihe.klein .p{width:min(38%,calc(46*var(--vh,1vh)*var(--ar,1.5)))}.reihe.klein.dreh .p{margin-left:0}}
 .bts.kino>img{grid-column:span 3!important;aspect-ratio:auto!important}
 @media(max-width:700px){.bts.kino>img{grid-column:1/-1!important}}
 .bts.kino.ungerade>img:first-child{grid-column:1/-1!important}
