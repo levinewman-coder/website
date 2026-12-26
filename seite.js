@@ -131,7 +131,7 @@ void main(){
   c+=K*cone*.30;
   c=c/(1.+c*.32);c=pow(max(c,0.),vec3(.52));c+=(h(gl_FragCoord.xy+fract(Z)*7.)-.5)*.028;o=vec4(c,1.);}`);
 const Ls={x:.42,y:.46,gx:.42,gy:.46,a:-.17,t:0,drag:false,held:-1e9,seen:true,raf:0};
-const ort=()=>{const b=hero.clientWidth;return b<700?[.63,.088]:b<1000?[.74,.095]:[Math.min(.60,1-580/b),.105]};
+const ort=()=>{const b=hero.clientWidth,t=hero.clientHeight;return b<700?[.63,.088]:b<1000?[.74,.095]:[Math.min(.60,1-580/b),Math.max(.105,94/t)]};
 const paint=z=>{{const[x,y]=ort(),w=hero.clientWidth,h=hero.clientHeight;$('leuchte').style.cssText=`--lx:${x*100}%;--ly:${y*100}%`;$('lb').style.setProperty('--rot',(Math.atan2((Ls.y-y)*h,(Ls.x-x)*w)*180/Math.PI-90).toFixed(2)+'deg')}
   lamp.style.left=Ls.x*100+'%';lamp.style.top=Ls.y*100+'%';
   if(!H){hero.style.background=`radial-gradient(circle 60vmin at ${Ls.x*100}% ${Ls.y*100}%,rgb(${key.map(v=>Math.min(255,v*165)|0).join()}),#0b0b0d)`;return}
@@ -177,7 +177,7 @@ kl.onclick=()=>secs[(cur+1)%secs.length].scrollIntoView();
 /* ================= PROJEKTSEITE ================= */
 const v=$('view'),ids=Object.keys(P),live=location.protocol==='https:';let von=null,offen=null;
 const film=p=>{const b=pf(p.kopfbild||p.bild),y=yt(p.video);if(!b&&!y)return'<div style="height:96px"></div>';
-  return`<div class="film">${b?`<img src="${h(b)}" alt="${h(p.bild_beschreibung||p.titel)}">`:'<div style="height:40vh"></div>'}${p.video?`<a class="pl" href="${url(p.video)}" data-yt="${y}" target="_blank" rel="noopener" style="text-decoration:none">${h(l(p,'video_text')||T('Film ansehen'))}</a>`:''}</div>`};
+  return`<div class="film">${b?`<img src="${h(b)}" alt="${h(p.bild_beschreibung||p.titel)}"${/^[\d.]+% [\d.]+%$/.test(p.kopf_ausschnitt||'')?` style="object-position:${p.kopf_ausschnitt}"`:''}>`:'<div style="height:40vh"></div>'}${p.video?`<a class="pl" href="${url(p.video)}" data-yt="${y}" target="_blank" rel="noopener" style="text-decoration:none">${h(l(p,'video_text')||T('Film ansehen'))}</a>`:''}</div>`};
 /* YouTube lädt erst nach dem Klick */
 v.addEventListener('click',e=>{const a=e.target.closest('[data-yt]');if(!a||!live||!a.dataset.yt)return;e.preventDefault();a.parentNode.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?rel=0&autoplay=1" title="Film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`});
 const show=id=>{offen=id;const p=P[id],nx=ids[(ids.indexOf(id)+1)%ids.length];v.className=p.art;

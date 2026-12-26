@@ -229,3 +229,6 @@ dd{overflow-wrap:anywhere}
 @media(min-width:1700px){.klappe{width:clamp(118px,6vw,160px)}.klappe .bd{font-size:15px}.klappe .r{font-size:17px}.klappe b{font-size:31px}.mehr>button{height:min(17vw,400px)}.fest .strip>*{height:min(27vw,660px)}
  .zt,.dreh .zt{max-width:42%}.ti h3{font-size:3.9vw}.kopf h2 img{height:11.5vw}#regie .kopf h2 img{height:14vw}.zettel{font-size:3vw}.stift{transform:scale(1.25);transform-origin:0 100%}}
 .leg details[open]{flex-basis:100%}.leg details p{line-height:1.5;padding-top:6px;overflow-wrap:anywhere}
+
+/* Computer: Name oben links auf einem Zettel wie das Menü, damit er über Bildern lesbar bleibt */
+@media(min-width:1000px){body:not([data-s="0"]) .top{mix-blend-mode:normal}.top{padding-top:16px}body:not([data-s="0"]) .me{padding:7px 12px 6px;margin-left:-12px;background:#fafaf7;clip-path:polygon(1% 4%,99% 0,100% 95%,0 100%)}body:not([data-s="0"]) .me img{filter:brightness(0)}}

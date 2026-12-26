@@ -26,6 +26,7 @@ components:
       - { name: ausschnitt, label: "Bildausschnitt", type: string, description: "Waagerecht und senkrecht, z. B. 50% 50% für die Mitte" }
       - { name: bild_beschreibung, label: "Bildbeschreibung für Blinde", type: string }
       - { name: kopfbild, label: "Großes Bild auf der Projektseite", type: image }
+      - { name: kopf_ausschnitt, label: "Ausschnitt des großen Bildes (freiwillig)", type: string, description: "Waagerecht und senkrecht, z. B. 50% 20% für weiter oben" }
       - { name: video, label: "YouTube-Link zum Film oder Trailer", type: string }
       - { name: video_text_de, label: "Knopf Deutsch, z. B. Film ansehen, 8 Minuten", type: string }
       - { name: video_text_en, label: "Knopf Englisch", type: string }
