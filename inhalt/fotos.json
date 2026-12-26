@@ -11,8 +11,8 @@
       "klein": false
     },
     {
-      "bild": "/img/q-telefon.webp",
-      "beschreibung": "Eine Frau telefoniert mit gerunzelter Stirn, unter dem Arm trägt sie einen schwarzen Hund",
+      "bild": "/img/q-moewen.webp",
+      "beschreibung": "London: Möwen fliegen an einem Mann mit Schiebermütze vorbei, dahinter Big Ben",
       "klein": false
     },
     {
@@ -28,11 +28,6 @@
     {
       "bild": "/img/q-buehne.webp",
       "beschreibung": "Eine Band als Silhouetten auf der Bühne im blauen Scheinwerferlicht",
-      "klein": true
-    },
-    {
-      "bild": "/img/q-moewen.webp",
-      "beschreibung": "London: Möwen fliegen an einem Mann mit Schiebermütze vorbei, dahinter Big Ben",
       "klein": true
     },
     {

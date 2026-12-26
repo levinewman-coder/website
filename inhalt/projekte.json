@@ -284,8 +284,8 @@
       "titel": "Paulaner Spezi",
       "in_produktion": true,
       "klein": true,
-      "info_de": "Spec Ad\nRegie\nIn Produktion",
-      "info_en": "Spec ad\nDirector\nIn production",
+      "info_de": "Spec Ad, freies Projekt\nRegie\nIn Produktion",
+      "info_en": "Spec ad, personal project\nDirector\nIn production",
       "bild": "/img/spezi.webp",
       "ausschnitt": "50% 50%",
       "bild_beschreibung": "Abstrakte Zeichnung: Ringe in Gelb, Orange, Rot, Pink und Violett mit aufsteigenden Bläschen",
@@ -294,8 +294,8 @@
       "video": "",
       "video_text_de": "",
       "video_text_en": "",
-      "text_de": "Spec Ad in Produktion.",
-      "text_en": "Spec ad in production.",
+      "text_de": "Freies Projekt, nicht im Auftrag von Paulaner und nicht mit der Marke verbunden. In Produktion.",
+      "text_en": "A personal project, not commissioned by or affiliated with Paulaner. In production.",
       "credits": [
         {
           "rolle_de": "Produktion",

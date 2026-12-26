@@ -71,8 +71,8 @@ const zeichne=async im=>{
   const strich=(ax,ay,bx,by,s)=>{y.beginPath();for(let j=0;j<=9;j++){const f=j/9,dx=(zuf(s+j)-.5)*3,dy=(zuf(s+j+50)-.5)*3;y[j?'lineTo':'moveTo'](ax+(bx-ax)*f+dx,ay+(by-ay)*f+dy)}y.stroke()};
   strich(R-9,R,R+W+10,R,1);strich(R+W,R-10,R+W,R+H+8,2);strich(R+W+8,R+H,R-11,R+H,3);strich(R,R+H+10,R,R-8,4);
   return new Promise(z=>k.toBlob(b=>z(URL.createObjectURL(b)),'image/jpeg',.88))};
-const setLang=l=>{const pos=scrollY;lang=l;try{localStorage.setItem('lang',l)}catch{}document.documentElement.lang=l;zeige();sprich();scroll();A('[data-l2]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l2===l));A('[data-lang]').forEach(b=>{b.textContent=l==='de'?'EN':'DE';b.setAttribute('aria-label',l==='de'?'Switch to English':'Auf Deutsch umschalten')})};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-l2],[data-lang]');if(b)setLang(b.dataset.l2||(lang==='de'?'en':'de'))});
+const setLang=l=>{const pos=scrollY;lang=l;document.documentElement.lang=l;zeige();sprich();scroll();A('[data-l2]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l2===l));A('[data-lang]').forEach(b=>{b.textContent=l==='de'?'EN':'DE';b.setAttribute('aria-label',l==='de'?'Switch to English':'Auf Deutsch umschalten')})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l2],[data-lang]');if(!b)return;setLang(b.dataset.l2||(lang==='de'?'en':'de'));try{localStorage.setItem('lang',lang)}catch{}});
 
 /* ================= LICHT ================= */
 const lamps={spot:'Spot',flaeche:'Fläche',hmi:'HMI'};
