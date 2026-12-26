@@ -194,6 +194,7 @@ setL();setLang(lang);scroll();
 const setK=()=>build();
 setK(look).then(()=>{let lw=0,lh=0;const ro=new ResizeObserver(()=>{const b=hero.getBoundingClientRect();if(b.width!==lw||Math.abs(b.height-lh)>90){if(lw)build();lw=b.width;lh=b.height}scroll()});ro.observe(hero)});
 {const o=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle('da',x.isIntersecting)),{threshold:.4});A('.z').forEach(z=>o.observe(z))}
-if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
+/* Direkter Link zu einem Abschnitt: nachrücken, solange noch Bilder laden, bis jemand selbst scrollt */
+{const z=/^#\w+$/.test(location.hash)&&$(location.hash.slice(1));if(z){const hin=()=>z.scrollIntoView({behavior:'instant'}),ro=new ResizeObserver(hin),aus=()=>ro.disconnect();ro.observe(document.body);hin();setTimeout(aus,5000);for(const n of['wheel','touchstart','pointerdown','keydown'])addEventListener(n,aus,{once:true,passive:true})}}
 window.__t={Ls,L,setL,paint,scroll,setK};
 })();
