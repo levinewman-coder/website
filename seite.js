@@ -127,7 +127,7 @@ void main(){
   c+=K*cone*.30;
   c=c/(1.+c*.32);c=pow(max(c,0.),vec3(.52));c+=(h(gl_FragCoord.xy+fract(Z)*7.)-.5)*.028;o=vec4(c,1.);}`);
 const Ls={x:.42,y:.46,gx:.42,gy:.46,a:-.17,t:0,drag:false,held:-1e9,seen:true,raf:0};
-const ort=()=>{const b=hero.clientWidth;return b<700?[.63,.088]:b<1000?[.74,.095]:[.60,.105]};
+const ort=()=>{const b=hero.clientWidth;return b<700?[.63,.088]:b<1000?[.74,.095]:[Math.min(.60,1-580/b),.105]};
 const paint=z=>{{const[x,y]=ort(),w=hero.clientWidth,h=hero.clientHeight;$('leuchte').style.cssText=`--lx:${x*100}%;--ly:${y*100}%`;$('lb').style.setProperty('--rot',(Math.atan2((Ls.y-y)*h,(Ls.x-x)*w)*180/Math.PI-90).toFixed(2)+'deg')}
   lamp.style.left=Ls.x*100+'%';lamp.style.top=Ls.y*100+'%';
   if(!H){hero.style.background=`radial-gradient(circle 60vmin at ${Ls.x*100}% ${Ls.y*100}%,rgb(${key.map(v=>Math.min(255,v*165)|0).join()}),#0b0b0d)`;return}
@@ -153,7 +153,7 @@ const walls={},laden=n=>walls[n]??=new Promise(r=>{const i=new Image();i.onload=
 let look='1';
 const tx=[],tex=(gl,n,c,rep)=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,tx[n]??=gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const a of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,a,rep?gl.REPEAT:gl.CLAMP_TO_EDGE)};
 const build=async()=>{const k=look,b=hero.getBoundingClientRect(),wide=b.width/b.height>1.05,G=I.grafiken,n=pf(wide?G.name_breit:G.name_hoch),ns=pf(wide?G.name_breit_schatten:G.name_hoch_schatten);
-  if(!H){hero.querySelector('.ersatz')?.remove();hero.querySelector('canvas').insertAdjacentHTML('afterend',`<img class="ersatz" alt="" src="${h(n)}">`);return}
+  if(!H){hero.querySelector('.ersatz')?.remove();const e=new Image();e.className='ersatz';e.alt='';e.src=n;hc.after(e);return}
   const[wand,bild,rel]=await Promise.all([laden('img/papier-h.webp'),laden(n),ns?laden(ns):null]);if(k!==look||!bild)return;
   const{gl,u}=H,dp=Math.min(devicePixelRatio||1,1.75),w=hc.width=Math.round(b.width*dp),h=hc.height=Math.round(b.height*dp);
   const oben=dp*(wide?112:150),unten=dp*(wide?112:190),s=Math.min(w*(wide?.90:.93)/bild.width,(h-oben-unten)/bild.height),bw=bild.width*s,bh=bild.height*s,x0=(w-bw)*(wide?.42:.5),y0=oben+(h-oben-unten-bh)*(wide?.6:.4);
