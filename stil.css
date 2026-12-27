@@ -60,11 +60,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* Szenen: jede hat ihr eigenes Material, leicht schief geschnitten */
 .sz{overflow-x:clip;position:relative;padding:clamp(120px,13vw,200px) 0 clamp(90px,11vw,180px);margin-top:-22px}
-#regie{--c:calc(100vw/7);background:#f6f6f3 var(--g-regie) 0 0/calc(var(--c)*4);clip-path:polygon(0 12px,38% 4px,71% 16px,100% 0,100% 100%,0 100%);z-index:2}
-#kamera{background:#cfcfcf var(--g-kamera) 0/1040px;clip-path:polygon(0 0,29% 14px,64% 3px,100% 15px,100% 100%,0 100%);z-index:1}
-#festival{background:#0b42b0 var(--g-festivals) 0/1100px;color:#fff;clip-path:polygon(0 14px,33% 2px,68% 13px,100% 4px,100% 100%,0 100%);z-index:3}
-#weiteres{background:#faa0de var(--g-weiteres) 0/760px;clip-path:polygon(0 4px,36% 15px,69% 2px,100% 13px,100% 100%,0 100%);z-index:4}
-#kontakt{background:#f6f6f4 var(--g-kontakt) 0/520px;clip-path:polygon(0 3px,41% 15px,74% 5px,100% 16px,100% 100%,0 100%);z-index:5;padding:clamp(70px,8vw,120px) var(--g) clamp(80px,7vw,110px)}
+#regie{--c:calc(100vw/7);background:#f6f6f3 var(--g-regie,none) 0 0/calc(var(--c)*4);clip-path:polygon(0 12px,38% 4px,71% 16px,100% 0,100% 100%,0 100%);z-index:2}
+#kamera{background:#cfcfcf var(--g-kamera,none) 0/1040px;clip-path:polygon(0 0,29% 14px,64% 3px,100% 15px,100% 100%,0 100%);z-index:1}
+#festival{background:#0b42b0 var(--g-festivals,none) 0/1100px;color:#fff;clip-path:polygon(0 14px,33% 2px,68% 13px,100% 4px,100% 100%,0 100%);z-index:3}
+#weiteres{background:#faa0de var(--g-weiteres,none) 0/760px;clip-path:polygon(0 4px,36% 15px,69% 2px,100% 13px,100% 100%,0 100%);z-index:4}
+#kontakt{background:#f6f6f4 var(--g-kontakt,none) 0/520px;clip-path:polygon(0 3px,41% 15px,74% 5px,100% 16px,100% 100%,0 100%);z-index:5;padding:clamp(70px,8vw,120px) var(--g) clamp(80px,7vw,110px)}
 .kopf{position:relative;padding:0 var(--g) clamp(30px,3.6vw,56px)}
 .kopf h2 img{width:auto;height:clamp(76px,11.5vw,186px);max-width:100%;object-fit:contain;object-position:0 50%}
 #regie .kopf h2 img{height:clamp(94px,14vw,226px)}
@@ -109,7 +109,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* Projektseite */
 dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow-y:auto;overscroll-behavior:contain;background:var(--papier) url(img/korn.jpg) 0/900px;color:var(--tinte)}
-dialog.nacht{background:#cfcfcf var(--g-kamera) 0/1040px}.nacht .in,.nacht .nx{background:#f6f6f3}.nacht .bts{padding-top:clamp(16px,2vw,32px)}
+dialog.nacht{background:#cfcfcf var(--g-kamera,none) 0/1040px}.nacht .in,.nacht .nx{background:#f6f6f3}.nacht .bts{padding-top:clamp(16px,2vw,32px)}
 dialog::backdrop{background:#000}
 dialog[open]{animation:auf .45s cubic-bezier(.2,.8,.2,1)}@keyframes auf{from{clip-path:inset(12% 6% 12% 6%)}to{clip-path:inset(0)}}
 .dt{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:0 var(--g);height:0}.dt button{height:44px;margin-top:10px;padding:0 14px;font-weight:600;background:#facc16;color:#16171a;clip-path:polygon(2% 6%,98% 0,100% 94%,0 100%)}
@@ -234,3 +234,7 @@ dd{overflow-wrap:anywhere}
 @media(min-width:1000px){body:not([data-s="0"]) .top{mix-blend-mode:normal}.top{padding-top:16px}body:not([data-s="0"]) .me{padding:7px 12px 6px;margin-left:-12px;background:#fafaf7;clip-path:polygon(1% 4%,99% 0,100% 95%,0 100%)}body:not([data-s="0"]) .me img{filter:brightness(0)}}
 /* Bildnachweis bei den Festivals */
 .fe .fg{grid-column:1/-1;font-size:16px;line-height:1.4;opacity:.85}
+/* Lange Titel umbrechen, Handy im Querformat */
+.ti h3,.ti .m,.in h2,.nx .d,.fe h3,.sp .t{overflow-wrap:anywhere;hyphens:auto}
+@media(orientation:landscape) and (max-height:480px){.hero{min-height:300px}.stift{transform:scale(.72);transform-origin:0 100%}.unten{bottom:20px}.leuchte>button{width:84px}}
+@media(max-width:319px){.note{display:none}}

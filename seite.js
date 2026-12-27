@@ -3,8 +3,10 @@
 const $=i=>document.getElementById(i),A=(q,r=document)=>[...r.querySelectorAll(q)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* Alle Texte, Links und Bilder stehen in inhalt/*.json und werden über app.pagescms.org bearbeitet. */
-const teile=['projekte','fotos','festivals','set','seite','grafiken'];
-const I=window.INHALT||Object.fromEntries(await Promise.all(teile.map(async t=>[t,await (await fetch(`inhalt/${t}.json`,{cache:'no-cache'})).json()])));
+const teile=['projekte','fotos','festivals','set','seite','grafiken','masse'];
+/* Fehlt eine Datei oder ist sie kaputt, bleibt nur dieser Teil leer */
+const hol=async(t,n=2)=>{try{const r=await fetch(`inhalt/${t}.json`,{cache:'no-cache'});if(!r.ok)throw 0;return await r.json()||{}}catch{return n>1?hol(t,n-1):{}}},arr=x=>(Array.isArray(x)?x:x?[x]:[]).filter(Boolean);
+const I=window.INHALT||Object.fromEntries(await Promise.all(teile.map(async t=>[t,await hol(t)])));
 if(window.JOBS)I.set={jobs:window.JOBS};
 const pf=s=>(s||'').replace(/^\/+(?!\/)/,''),h=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),url=s=>/^(https?:|mailto:|#)/i.test(s||'')?h(s):'#';
 const yt=s=>(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/.exec(s||'')||[])[1]||'';
@@ -19,27 +21,34 @@ const sprich=(w=document.body)=>{const t=document.createTreeWalker(w,4);let n;wh
   for(const e of w.querySelectorAll('[alt],[aria-label],[title]'))for(const a of['alt','aria-label','title']){const v=e.getAttribute(a);if(!v)continue;const d='_'+a;e[d]??=v;e.setAttribute(a,T(e[d]))}
 };
 /* ================= SEITE AUS DEN INHALTEN BAUEN ================= */
-const lor=p=>(p.lorbeeren||[]).filter(b=>b.bild).map(b=>`<img src="${h(pf(b.bild))}" alt="${h(b.beschreibung)}">`).join('');
-const P={};for(const s of['kamera','regie'])[...(I.projekte[s]||[])].sort((a,b)=>!!b.in_produktion-!!a.in_produktion).forEach((p,i)=>P[s+i]={...p,art:s==='kamera'?'nacht':''});
+/* Bildmaße: damit nichts springt und Bilder erst laden, wenn man in ihre Nähe scrollt */
+const ma=b=>(I.masse||{})[pf(b)],gr_=b=>{const m=ma(b);return m?` width="${m[0]}" height="${m[1]}" loading="lazy"`:''};
+const lor=p=>arr(p.lorbeeren).filter(b=>b.bild).map(b=>`<img src="${h(pf(b.bild))}" alt="${h(b.beschreibung)}">`).join('');
+const P={};for(const s of['kamera','regie'])arr(I.projekte[s]).filter(p=>p.titel||p.bild).sort((a,b)=>!!b.in_produktion-!!a.in_produktion).forEach((p,i)=>P[s+i]={...p,art:s==='kamera'?'nacht':''});
+const nah=new IntersectionObserver(L=>L.forEach(x=>{if(!x.isIntersecting)return;nah.unobserve(x.target);x.target.nah?.()}),{rootMargin:'1100px 0px'});
+const grund=()=>{for(const[s,id]of[['kamera'],['regie'],['festivals','festival'],['weiteres'],['kontakt']]){const e=$(id||s),b=(I.grafiken||{})['grund_'+s];if(!b||e.nah)continue;e.nah=()=>document.documentElement.style.setProperty('--g-'+s,`url("${new URL(pf(b),location.href)}")`);nah.observe(e)}};
 const zeige=()=>{
   const G=I.grafiken||{};A('[data-g]').forEach(e=>{const k=e.dataset.g,s=pf(G[k+'_'+lang]||G[k+'_de']||G[k]);if(s&&e.getAttribute('src')!==s)e.src=s});
-  for(const s of['regie','kamera','festivals','weiteres','kontakt'])if(G['grund_'+s])document.documentElement.style.setProperty('--g-'+s,`url("${new URL(pf(G['grund_'+s]),location.href)}")`);
+  grund();
   for(const s of['kamera','regie']){let n=0;$('p-'+s).innerHTML=Object.entries(P).filter(([id])=>id.startsWith(s)).map(([id,p])=>{const m=!!p.bild,d=n++%2;
-    return`<div class="reihe${m?'':' nur'}${d?' dreh':''}${p.klein?' klein':''}">${m?`<button type="button" class="p" data-p="${id}" tabindex="-1" aria-hidden="true"><span class="sb" data-b="${h(pf(p.bild))}" data-s="${h(pf(p.storyboard))}" style="--op:${h(p.ausschnitt||'50% 50%').replace(/[^\d%. ]/g,'')}"><img src="${h(pf(p.bild))}" alt="${h(p.bild_beschreibung)}"><span class="bl"></span>${p.lorbeeren_auf_titelbild?`<span class="lb${p.lorbeeren_position==='links'?' links':''}${p.lorbeeren.length===1?' eins':''}">${lor(p)}</span>`:''}<span class="ro"></span></span><i class="tp a"></i><i class="tp b"></i><i class="tp c"></i><i class="tp e"></i></button>`:''}<div class="zt"><button type="button" class="ti" data-p="${id}"><h3 class="d">${h(p.titel)}</h3><span class="m">${h(l(p,'info'))}</span></button><i class="nadel"></i></div></div>`}).join('')}
+    return`<div class="reihe${m?'':' nur'}${d?' dreh':''}${p.klein?' klein':''}"${ma(p.storyboard)||ma(p.bild)?` style="--ar:${(([a,b])=>(a/b).toFixed(4))(ma(p.storyboard)||ma(p.bild))}"`:''}>${m?`<button type="button" class="p" data-p="${id}" tabindex="-1" aria-hidden="true"><span class="sb" data-b="${h(pf(p.bild))}" data-s="${h(pf(p.storyboard))}" style="--op:${h(p.ausschnitt||'50% 50%').replace(/[^\d%. ]/g,'')}"><img src="${h(pf(p.bild))}" alt="${h(p.bild_beschreibung)}"${gr_(p.bild)}><span class="bl"></span>${p.lorbeeren_auf_titelbild?`<span class="lb${p.lorbeeren_position==='links'?' links':''}${arr(p.lorbeeren).length===1?' eins':''}">${lor(p)}</span>`:''}<span class="ro"></span></span><i class="tp a"></i><i class="tp b"></i><i class="tp c"></i><i class="tp e"></i></button>`:''}<div class="zt"><button type="button" class="ti" data-p="${id}"><h3 class="d">${h(p.titel)}</h3><span class="m">${h(l(p,'info'))}</span></button><i class="nadel"></i></div></div>`}).join('')}
   raster();
-  $('fests').innerHTML=(I.festivals.festivals||[]).map(f=>`<div class="fz"><div class="fe"><h3 class="d">${f.link?`<a href="${url(f.link)}" target="_blank" rel="noopener" style="text-decoration:none">${h(f.name)}</a>`:h(f.name)}</h3><p class="m">${h(l(f,'info'))}</p>${f.fotograf&&f.bilder?.length?`<p class="fg">${lang==='en'?'Photos':'Fotos'}: ${h(f.fotograf)}</p>`:''}</div>${f.bilder?.length?`<div class="strip" tabindex="0" role="group" aria-label="${h(f.name)}">${f.bilder.filter(b=>b.bild).map(b=>`<img src="${h(pf(b.bild))}" alt="${h(b.beschreibung)}">`).join('')}</div>`:''}</div>`).join('');
-  $('jobs').innerHTML=(I.set.jobs||[]).map((j,i)=>[j,i]).sort((a,b)=>b[0].jahr-a[0].jahr||a[1]-b[1]).map(([j])=>`<li><span>${h(j.jahr)}</span><span>${h(j.titel)}</span><span>${h(j[lang]||j.de)}</span></li>`).join('');
-  const S=I.seite;$('unter').textContent=l(S,'untertitel');$('ln').textContent=l(S,'lampe_notiz');$('ln').parentNode.hidden=!l(S,'lampe_notiz');$('mail').textContent=S.email;$('mail').href='mailto:'+S.email;$('links').innerHTML=(S.links||[]).map(x=>`<a href="${url(x.url)}" target="_blank" rel="noopener">${h(x.text)}</a>`).join('');$('fuss').textContent=S.fusszeile;$('impr').textContent=S.impressum;$('dats').textContent=S.datenschutz;
-  sbs=A('.sb');sbs.forEach(cover);A('.strip').forEach(ziehen)};
+  $('fests').innerHTML=arr(I.festivals.festivals).filter(f=>f.name||arr(f.bilder).length).map(f=>`<div class="fz"><div class="fe"><h3 class="d">${f.link?`<a href="${url(f.link)}" target="_blank" rel="noopener" style="text-decoration:none">${h(f.name)}</a>`:h(f.name)}</h3><p class="m">${h(l(f,'info'))}</p>${f.fotograf&&arr(f.bilder).length?`<p class="fg">${lang==='en'?'Photos':'Fotos'}: ${h(f.fotograf)}</p>`:''}</div>${arr(f.bilder).length?`<div class="strip" tabindex="0" role="group" aria-label="${h(f.name)}">${arr(f.bilder).filter(b=>b.bild).map(b=>`<img src="${h(pf(b.bild))}" alt="${h(b.beschreibung)}"${gr_(b.bild)}>`).join('')}</div>`:''}</div>`).join('');
+  $('jobs').innerHTML=arr(I.set.jobs).map((j,i)=>[j,i]).sort((a,b)=>(+b[0].jahr||0)-(+a[0].jahr||0)||a[1]-b[1]).map(([j])=>`<li><span>${h(j.jahr)}</span><span>${h(j.titel)}</span><span>${h(j[lang]||j.de)}</span></li>`).join('');
+  const S=I.seite;$('unter').textContent=l(S,'untertitel');$('ln').textContent=l(S,'lampe_notiz');$('ln').parentNode.hidden=!l(S,'lampe_notiz');$('mail').textContent=S.email||'hallo@levirobertnewman.com';$('mail').href='mailto:'+$('mail').textContent;$('links').innerHTML=arr(S.links).map(x=>`<a href="${url(x.url)}" target="_blank" rel="noopener">${h(x.text)}</a>`).join('');$('fuss').textContent=S.fusszeile||'';$('impr').textContent=S.impressum||'';$('dats').textContent=S.datenschutz||'';
+  sbs=A('.sb');sbs.forEach(e=>{if(!ma(e.dataset.s||e.dataset.b))return cover(e);e.nah=()=>cover(e);nah.observe(e)});A('.strip').forEach(ziehen)};
 /* Fotos: am Handy 1, 2, 1, 2 pro Reihe, am Computer 3, 2, 3, 2. Die Höhe ergibt sich aus den Fotos. */
-const breit=matchMedia('(min-width:701px)'),fl=()=>(I.fotos.fotos||[]).filter(f=>f.bild).sort((a,b)=>!!a.klein-!!b.klein),masse={};
+const breit=matchMedia('(min-width:701px)'),weg=new Set(),fl=()=>arr(I.fotos.fotos).filter(f=>f.bild&&!weg.has(f.bild)).sort((a,b)=>!!a.klein-!!b.klein),masse={};for(const f of fl()){const m=ma(f.bild);if(m)masse[f.bild]=(m[0]/m[1]).toFixed(4)}
 const raster=()=>{const F=fl().filter(f=>!f.klein),R=[],m=breit.matches?[3,2]:[1,2];for(let i=0,k=0;i<F.length;k++){let n=m[k%2];if(F.length-i-n===1&&n===2&&breit.matches)n=3;R.push(F.slice(i,i+n).map((f,j)=>[f,i+j]));i+=n}
-  $('fotos').innerHTML=R.map(r=>`<div class="fr">${r.map(([f,i])=>`<button type="button" data-f="${i}" style="--a:${masse[f.bild]||1}"><img src="${h(pf(f.bild))}" alt="${h(f.beschreibung)}"></button>`).join('')}</div>`).join('');
-  A('#fotos img').forEach((im,i)=>{const s=()=>{const a=(im.naturalWidth/im.naturalHeight||1).toFixed(4);masse[F[i].bild]=a;im.parentNode.style.setProperty('--a',a)};im.complete&&im.naturalWidth?s():im.addEventListener('load',s)});
+  $('fotos').innerHTML=R.map(r=>`<div class="fr">${r.map(([f,i])=>`<button type="button" data-f="${i}" style="--a:${masse[f.bild]||1}"><img src="${h(pf(f.bild))}" alt="${h(f.beschreibung)}"${gr_(f.bild)}></button>`).join('')}</div>`).join('');
+  A('#fotos img').forEach((im,i)=>{const s=()=>{const a=(im.naturalWidth/im.naturalHeight||1).toFixed(4);masse[F[i].bild]=a;im.parentNode.style.setProperty('--a',a)};im.complete&&im.naturalWidth?s():im.addEventListener('load',s);im.addEventListener('error',()=>{weg.add(F[i].bild);raster()})});
   /* Weitere Fotos: kleine Abzüge in einer Reihe */
-  const K=fl().filter(f=>f.klein);$('mehr').hidden=!K.length;$('mehr').innerHTML=K.map((f,i)=>`<button type="button" data-f="${F.length+i}"><img src="${h(pf(f.bild))}" alt="${h(f.beschreibung)}" loading="lazy"></button>`).join('')};
+  const K=fl().filter(f=>f.klein);$('mehr').hidden=!K.length;$('mehr').innerHTML=K.map((f,i)=>`<button type="button" data-f="${F.length+i}"><img src="${h(pf(f.bild))}" alt="${h(f.beschreibung)}"${gr_(f.bild)||' loading="lazy"'}></button>`).join('');A('#mehr img').forEach((im,i)=>im.addEventListener('error',()=>{weg.add(K[i].bild);raster()}))};
 breit.addEventListener('change',()=>{raster();sprich($('fotos'))});
-const gr=$('gross');let gi=0;const gz=i=>{const F=fl();gi=(i+F.length)%F.length;const f=F[gi];gr.innerHTML=`<img src="${h(pf(f.bild))}" alt="${h(f.beschreibung)}"><div><button type="button" data-w="-1">Zurück</button><button type="button" data-zu>Schließen</button><button type="button" data-w="1">Weiter</button></div>`;sprich(gr);if(!gr.open)gr.showModal()};
+/* Zurück-Taste am Handy schließt Projekt oder Foto, statt die Website zu verlassen */
+let eigen=0;const rein=()=>{try{if(!eigen&&!history.state?.auf)history.pushState({auf:1},'')}catch{}};try{if(history.state?.auf)history.replaceState(null,'')}catch{}
+addEventListener('popstate',()=>{const o=A('dialog[open]');if(eigen){eigen--;if(o.length)rein();return}o.forEach(d=>d.close())});A('dialog').forEach(d=>d.addEventListener('close',()=>{try{if(history.state?.auf&&!eigen&&!A('dialog[open]').length){eigen++;history.back()}}catch{}}));
+const gr=$('gross');let gi=0;const gz=i=>{const F=fl();if(!F.length)return;gi=(i+F.length)%F.length;const f=F[gi];gr.innerHTML=`<img src="${h(pf(f.bild))}" alt="${h(f.beschreibung)}"><div><button type="button" data-w="-1">Zurück</button><button type="button" data-zu>Schließen</button><button type="button" data-w="1">Weiter</button></div>`;sprich(gr);if(!gr.open){gr.showModal();rein()}};
 for(const k of['fotos','mehr'])$(k).addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)gz(+b.dataset.f)});
 gr.addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(w)gz(gi+ +w.dataset.w);else gr.close()});gr.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d)gz(gi+d)});
 /* Mit der Maus ziehen */
@@ -50,7 +59,7 @@ const ziehen=s=>{if(s.classList.contains('zieh'))return;s.classList.add('zieh');
 const bild=s=>new Promise((ja,nein)=>{const i=new Image();i.onload=()=>ja(i);i.onerror=nein;i.src=s});
 const skizzen={};
 const cover=async e=>{const bl=e.querySelector('.bl');let s=e.dataset.s;
-  try{if(!s)s=await(skizzen[e.dataset.b]??=bild(e.dataset.b).then(zeichne));const i=await bild(s);e.closest('.reihe').style.setProperty('--ar',(i.naturalWidth/i.naturalHeight).toFixed(4));bl.innerHTML='';i.alt='';bl.append(i)}catch{const i=await bild(e.dataset.b).catch(()=>null);if(i)e.closest('.reihe').style.setProperty('--ar',i.naturalWidth/i.naturalHeight);bl.remove();e.querySelector('.ro')?.remove()}
+  try{if(!s)s=await(skizzen[e.dataset.b]??=bild(e.dataset.b).then(zeichne));const i=await bild(s);e.closest('.reihe').style.setProperty('--ar',(i.naturalWidth/i.naturalHeight).toFixed(4));bl.innerHTML='';i.alt='';bl.append(i)}catch{const i=await bild(e.dataset.b).catch(()=>null);if(i)e.closest('.reihe').style.setProperty('--ar',i.naturalWidth/i.naturalHeight);bl.remove();e.querySelector('.ro')?.remove();if(!i){const r=e.closest('.reihe');r.classList.add('nur');r.querySelector('.p').remove()}}
   scroll()};
 const zeichne=async im=>{
   const W=1100,H=Math.round(W*im.naturalHeight/im.naturalWidth),N=W*H,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(im,0,0,W,H);const D=x.getImageData(0,0,W,H).data,g=new Float32Array(N);
@@ -101,7 +110,7 @@ let VH=innerHeight;{const tast=matchMedia('(hover:none)').matches;let b=innerWid
   const fest=()=>{hero.style.height='';VH=innerHeight;if(tast){hero.style.height=hero.getBoundingClientRect().height+'px';document.documentElement.style.setProperty('--vh',VH/100+'px')}};
   fest();addEventListener('resize',()=>{if(!tast)VH=innerHeight;else if(innerWidth!==b){b=innerWidth;fest();setTimeout(fest,350)}})}
 /* Geknittertes Papier (Höhenkarte W), Zeichnung I liegt darauf, Ausschnitte T stehen vor. Q = Quelle, L = Ziel des Lichts */
-const H=program(hc,`#version 300 es
+const FS=`#version 300 es
 precision highp float;out vec4 o;uniform sampler2D T,W,I;uniform vec2 R,L,S;uniform vec3 K;uniform float D,Z;uniform int M;uniform vec3 B,E;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.54);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
@@ -129,9 +138,9 @@ void main(){
   float G=M==0?1.75:M==1?1.15:1.6;
   vec3 c=al_*(vec3(.015,.016,.020)+K*pool*lam*G*(1.-sh*.93));
   c+=K*cone*.30;
-  c=c/(1.+c*.32);c=pow(max(c,0.),vec3(.52));c+=(h(gl_FragCoord.xy+fract(Z)*7.)-.5)*.028;o=vec4(c,1.);}`);
+  c=c/(1.+c*.32);c=pow(max(c,0.),vec3(.52));c+=(h(gl_FragCoord.xy+fract(Z)*7.)-.5)*.028;o=vec4(c,1.);}`;let H=program(hc,FS);
 const Ls={x:.42,y:.46,gx:.42,gy:.46,a:-.17,t:0,drag:false,held:-1e9,seen:true,raf:0};
-const ort=()=>{const b=hero.clientWidth,t=hero.clientHeight;return b<700?[.63,.088]:b<1000?[.74,.095]:[Math.min(.60,1-580/b),Math.max(.105,94/t)]};
+const ort=()=>{const b=hero.clientWidth,t=hero.clientHeight;return b<700?[Math.min(.63,1-142/b),.088]:b<1000?[.74,.095]:[Math.min(.60,1-580/b),Math.max(.105,94/t)]};
 const paint=z=>{{const[x,y]=ort(),w=hero.clientWidth,h=hero.clientHeight;$('leuchte').style.cssText=`--lx:${x*100}%;--ly:${y*100}%`;$('lb').style.setProperty('--rot',(Math.atan2((Ls.y-y)*h,(Ls.x-x)*w)*180/Math.PI-90).toFixed(2)+'deg')}
   lamp.style.left=Ls.x*100+'%';lamp.style.top=Ls.y*100+'%';
   if(!H){hero.style.background=`radial-gradient(circle 60vmin at ${Ls.x*100}% ${Ls.y*100}%,rgb(${key.map(v=>Math.min(255,v*165)|0).join()}),#0b0b0d)`;return}
@@ -160,10 +169,13 @@ const build=async()=>{const k=look,b=hero.getBoundingClientRect(),wide=b.width/b
   if(!H){hero.querySelector('.ersatz')?.remove();const e=new Image();e.className='ersatz';e.alt='';e.src=n;hc.after(e);return}
   const[wand,bild,rel]=await Promise.all([laden('img/papier-h.webp'),laden(n),ns?laden(ns):null]);if(k!==look||!bild)return;
   const{gl,u}=H,dp=Math.min(devicePixelRatio||1,1.75),w=hc.width=Math.round(b.width*dp),h=hc.height=Math.round(b.height*dp);
-  const oben=dp*(wide?112:150),unten=dp*(wide?112:190),s=Math.min(w*(wide?.90:.93)/bild.width,(h-oben-unten)/bild.height),bw=bild.width*s,bh=bild.height*s,x0=(w-bw)*(wide?.42:.5),y0=oben+(h-oben-unten-bh)*(wide?.6:.4);
+  const flach_=b.height<480,oben=dp*(flach_?74:wide?112:150),unten=dp*(flach_?58:wide?112:190),s=Math.min(w*(wide?.90:.93)/bild.width,(h-oben-unten)/bild.height),bw=bild.width*s,bh=bild.height*s,x0=(w-bw)*(wide?.42:.5),y0=oben+(h-oben-unten-bh)*(wide?.6:.4);
   const flach=(im,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=f;x.fillRect(0,0,w,h);if(im){x.imageSmoothingQuality='high';x.drawImage(im,x0,y0,bw,bh)}return c};
   gl.viewport(0,0,w,h);tex(gl,0,flach(rel,'#000'));tex(gl,1,wand,true);tex(gl,2,flach(bild,'#fff'));gl.uniform3f(u('B'),.80,.785,.755);gl.uniform3f(u('E'),7,720,.22);gl.uniform1i(u('T'),0);gl.uniform1i(u('W'),1);gl.uniform1i(u('I'),2);gl.uniform2f(u('R'),w,h);gl.uniform1f(u('D'),dp);paint(0);wake()};
 if(!H)hero.classList.add('nogl');
+/* Nimmt das Handy der Seite kurz die Grafik weg, wird das Startbild neu aufgebaut oder durch ein Bild ersetzt */
+{let weg=0;hc.addEventListener('webglcontextlost',e=>{e.preventDefault();clearTimeout(weg);weg=setTimeout(()=>{H=null;hero.classList.add('nogl');build();wake()},2500)});
+hc.addEventListener('webglcontextrestored',()=>{clearTimeout(weg);tx.length=0;H=program(hc,FS);hero.classList.toggle('nogl',!H);if(H){hero.querySelector('.ersatz')?.remove();hero.style.background=''}build()})}
 
 /* ================= SCROLL: Skizze wird Film, Klappe ================= */
 const kl=$('klappe'),secs=[hero,...A('main>section[data-n]')],takes=[0,0,0,0,0,0];let cur=-1,tm=0,tick=0;
@@ -193,10 +205,10 @@ const film=p=>{const b=pf(p.kopfbild||p.bild),y=yt(p.video);if(!b&&!y)return'<di
 /* YouTube lädt erst nach dem Klick */
 v.addEventListener('click',e=>{const a=e.target.closest('[data-yt]');if(!a||!live||!a.dataset.yt)return;e.preventDefault();a.parentNode.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?rel=0&autoplay=1" title="Film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`});
 const show=id=>{offen=id;zaehle('Projekt: '+P[id].titel,true);const p=P[id],nx=ids[(ids.indexOf(id)+1)%ids.length];v.className=p.art;
-  v.innerHTML=`<div class="dt"><button type="button" data-x>Schließen</button></div>${film(p)}<div class="in"><h2 class="d" id="vt" tabindex="-1" autofocus style="outline:0">${h(p.titel)}</h2><div class="sp"><div>${l(p,'text').split(/\n\s*\n/).filter(Boolean).map(t=>`<p class="t">${h(t)}</p>`).join('')}${p.links?.length?`<div class="we">${p.links.map(w=>`<a href="${url(w.url)}" target="_blank" rel="noopener">${h(l(w,'text'))}</a>`).join('')}</div>`:''}${p.preise?.length||p.lorbeeren?.length?`<section class="pk"><h3 class="d">Preise und Festivals</h3>${p.lorbeeren?.length?`<div class="lr">${lor(p)}</div>`:''}${(p.preise||[]).map(x=>`<p><b>${h(x.wo)}</b><span>${h(l(x,'was'))}</span></p>`).join('')}</section>`:''}</div><dl>${(p.credits||[]).map(c=>`<div><dt>${h(l(c,'rolle'))}</dt><dd>${h(c.name)}</dd></div>`).join('')}</dl></div></div>${p.bilder?.length?`<div class="bts${p.bilder.filter(Boolean).length===4?' vier':p.bilder.filter(Boolean).length===2?' zwei':''}">${p.bilder.filter(Boolean).map(b=>`<img src="${h(pf(b))}" alt="${h(p.titel)}" loading="lazy">`).join('')}${p.bilder_fotograf?`<p class="fv">${lang==='en'?'Photos':'Fotos'}: ${h(p.bilder_fotograf)}</p>`:''}</div>`:''}<button type="button" class="nx" data-p="${nx}">Nächstes Projekt<span class="d">${h(P[nx].titel)}</span></button>`;
+  v.innerHTML=`<div class="dt"><button type="button" data-x>Schließen</button></div>${film(p)}<div class="in"><h2 class="d" id="vt" tabindex="-1" autofocus style="outline:0">${h(p.titel)}</h2><div class="sp"><div>${l(p,'text').split(/\n\s*\n/).filter(Boolean).map(t=>`<p class="t">${h(t)}</p>`).join('')}${arr(p.links).length?`<div class="we">${arr(p.links).map(w=>`<a href="${url(w.url)}" target="_blank" rel="noopener">${h(l(w,'text'))}</a>`).join('')}</div>`:''}${arr(p.preise).length||arr(p.lorbeeren).length?`<section class="pk"><h3 class="d">Preise und Festivals</h3>${arr(p.lorbeeren).length?`<div class="lr">${lor(p)}</div>`:''}${arr(p.preise).map(x=>`<p><b>${h(x.wo)}</b><span>${h(l(x,'was'))}</span></p>`).join('')}</section>`:''}</div><dl>${arr(p.credits).map(c=>`<div><dt>${h(l(c,'rolle'))}</dt><dd>${h(c.name)}</dd></div>`).join('')}</dl></div></div>${arr(p.bilder).length?`<div class="bts${arr(p.bilder).length===4?' vier':arr(p.bilder).length===2?' zwei':''}">${arr(p.bilder).map(b=>`<img src="${h(pf(b))}" alt="${h(p.titel)}" loading="lazy">`).join('')}${p.bilder_fotograf?`<p class="fv">${lang==='en'?'Photos':'Fotos'}: ${h(p.bilder_fotograf)}</p>`:''}</div>`:''}<button type="button" class="nx" data-p="${nx}">Nächstes Projekt<span class="d">${h(P[nx].titel)}</span></button>`;
   /* Drei oder vier Bilder im Breitformat: ohne Beschnitt */
   const v1=v.querySelector('.bts:not(.zwei) img');if(v1){const k=()=>{if(v1.naturalWidth>v1.naturalHeight*2.2)v1.parentNode.className='bts kino'+(v1.parentNode.querySelectorAll('img').length%2?' ungerade':'')};v1.complete&&v1.naturalWidth?k():v1.addEventListener('load',k)}
-  sprich(v);if(!v.open)v.showModal();v.scrollTop=0};
+  sprich(v);if(!v.open){v.showModal();rein()}v.scrollTop=0};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){if(!v.contains(b))von=b;show(b.dataset.p)}else if(e.target.closest('[data-x]'))v.close()});
 v.addEventListener('close',()=>{von?.focus({preventScroll:true});wake()});
 $('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(I.seite.email);b.textContent=T('Adresse kopiert')}catch{b.textContent=T('Bitte von Hand markieren')}setTimeout(()=>{b.textContent='Adresse kopieren';sprich(b)},2200)};
