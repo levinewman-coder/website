@@ -154,12 +154,18 @@ body:not([data-s="0"]) .re :is(a,button){background:#fafaf7;color:#16171a;clip-p
 /* Fotografie: Raster ohne Beschnitt, jedes Foto lässt sich groß öffnen */
 .fotos{display:grid;gap:var(--l);--l:clamp(8px,1vw,16px);padding:clamp(18px,1.8vw,28px) var(--g) 0}
 .fr{display:flex;gap:var(--l)}.fr button{flex:var(--a) 1 0;aspect-ratio:var(--a);overflow:hidden;cursor:zoom-in;background:#bbb}
-.fr img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fr img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.fr button:hover img{transform:scale(1.025)}}
 #kamera{padding-top:clamp(96px,9vw,140px)}
 @media(max-width:700px){.fotos{padding-inline:10px}}
 #gross{background:#0b0b0d;color:#fff;overflow:hidden}#gross[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-#gross img{width:100%;height:100%;object-fit:contain;padding:14px 14px 0;cursor:zoom-out}
+#gross .rahmen{display:grid;place-items:center;margin:14px 14px 0;min-width:0;min-height:0;container-type:size;cursor:zoom-out}
+#gross .wz{display:block;aspect-ratio:var(--a);width:min(100%,calc((100vh - 96px)*var(--a)));width:min(100cqw,calc(100cqh*var(--a)))}#gross img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+/* Wasserzeichen: liegt auf jedem Foto, immer gleich groß und in derselben Ecke. --wg Größe, --wr Abstand zum Rand */
+.wz{--wg:clamp(11px,.8vw,17px);--wr:clamp(10px,.75vw,18px);position:relative;overflow:hidden}
+.wz::after{content:"© levirobertnewman";position:absolute;right:var(--wr);bottom:var(--wr);font:400 var(--wg)/1 Bricolage,sans-serif;color:#fff;opacity:.9;white-space:nowrap;text-shadow:0 0 3px #000b,0 1px 2px #000a;pointer-events:none}
+@media(max-width:700px){.wz{--wg:9px;--wr:7px}}
+#gross .wz{--wr:4vmin}
 #gross div{display:flex;justify-content:center;gap:8px;padding:12px}#gross button{min-height:44px;padding:0 16px;font:700 16px/1 Grandstander,sans-serif;background:#fafaf7;color:#16171a;clip-path:polygon(2% 6%,98% 0,100% 94%,0 100%)}#gross [data-zu]{background:#facc16}
 
 /* ================= COMPUTER ================= */
@@ -208,7 +214,7 @@ dd{overflow-wrap:anywhere}
 .bts.kino.ungerade>img:first-child{grid-column:1/-1!important}
 /* Weitere Fotos als kleine Abzüge */
 .mehr{gap:clamp(8px,1vw,16px);padding:clamp(8px,1vw,16px) var(--g) 14px;scroll-snap-type:none}.mehr[hidden]{display:none}
-.mehr>button{height:clamp(150px,17vw,280px);cursor:zoom-in;overflow:hidden}.mehr img{height:100%;width:auto;max-width:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mehr>button{aspect-ratio:var(--a);height:clamp(150px,17vw,280px);cursor:zoom-in;overflow:hidden}.mehr img{height:100%;width:100%;max-width:none;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .mehr.zieht>button{cursor:grabbing}@media(hover:hover){.mehr>button:hover img{transform:scale(1.03)}}
 @media(max-width:700px){.mehr{padding-inline:10px}}
 /* Hinweis an der Lampe, Kringel um den Stift */

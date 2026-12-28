@@ -1,97 +1,97 @@
 {
   "fotos": [
     {
-      "bild": "/img/q-daecher.webp",
+      "bild": "/img/foto-daecher.webp",
       "beschreibung": "Blick über die Dächer von Paris, unten links steht ein Mann auf einer Terrasse",
       "klein": false
     },
     {
-      "bild": "/img/q-hoehle.webp",
+      "bild": "/img/foto-hoehle.webp",
       "beschreibung": "Blauer Himmel spiegelt sich im Wasser, gerahmt von schwarzem Fels",
       "klein": false
     },
     {
-      "bild": "/img/q-telefon.webp",
+      "bild": "/img/foto-telefon.webp",
       "beschreibung": "Eine Frau telefoniert mit gerunzelter Stirn, unter dem Arm trägt sie einen schwarzen Hund",
       "klein": false
     },
     {
-      "bild": "/img/q-rauch.webp",
+      "bild": "/img/foto-rauch.webp",
       "beschreibung": "Eine Frau raucht mit gesenktem Blick, hinter dem Fenster der Eiffelturm",
       "klein": false
     },
     {
-      "bild": "/img/q-sprung.webp",
+      "bild": "/img/foto-sprung.webp",
       "beschreibung": "Straßenshow bei Nacht: Ein Artist springt hoch in die Luft",
       "klein": false
     },
     {
-      "bild": "/img/q-buehne.webp",
+      "bild": "/img/foto-buehne.webp",
       "beschreibung": "Eine Band als Silhouetten auf der Bühne im blauen Scheinwerferlicht",
       "klein": true
     },
     {
-      "bild": "/img/q-moewen.webp",
+      "bild": "/img/foto-moewen.webp",
       "beschreibung": "London: Möwen fliegen an einem Mann mit Schiebermütze vorbei, dahinter Big Ben",
       "klein": true
     },
     {
-      "bild": "/img/q-brille.webp",
+      "bild": "/img/foto-brille.webp",
       "beschreibung": "In einem Brillenglas spiegelt sich der Markusturm mit einem Vogel",
       "klein": true
     },
     {
-      "bild": "/img/q-menge.webp",
+      "bild": "/img/foto-menge.webp",
       "beschreibung": "Verwischte Gesichter in einer Menschenmenge, in der Mitte eine Frau mit geschlossenen Augen",
       "klein": true
     },
     {
-      "bild": "/img/q-venedig.webp",
+      "bild": "/img/foto-venedig.webp",
       "beschreibung": "Venedig: Eine Frau mit Sonnenbrille im Profil am Kanal",
       "klein": true
     },
     {
-      "bild": "/img/q-stern.webp",
+      "bild": "/img/foto-stern.webp",
       "beschreibung": "Ein Mann lacht im Profil, darüber ein gezeichneter blauer Stern",
       "klein": true
     },
     {
-      "bild": "/img/q-familie.webp",
+      "bild": "/img/foto-familie.webp",
       "beschreibung": "Von oben durch Baumkronen: Eine Familie geht über eine Straße",
       "klein": true
     },
     {
-      "bild": "/img/q-bank.webp",
+      "bild": "/img/foto-bank.webp",
       "beschreibung": "Ein Mensch auf einer Bank am glitzernden Wasser, daneben ein Vogel auf einem Felsen",
       "klein": true
     },
     {
-      "bild": "/img/q-paar.webp",
+      "bild": "/img/foto-paar.webp",
       "beschreibung": "Ein Paar auf der Rolltreppe, dahinter verwischte Passanten",
       "klein": true
     },
     {
-      "bild": "/img/q-spiegel.webp",
+      "bild": "/img/foto-spiegel.webp",
       "beschreibung": "Ein Mann in weißer Schürze, gesehen durch einen runden Spiegel an einem Marktstand",
       "klein": true
     },
     {
-      "bild": "/img/q-rolltreppe.webp",
+      "bild": "/img/foto-rolltreppe.webp",
       "beschreibung": "Menschen auf einer Rolltreppe vor einer Reihe von Plakaten",
       "klein": true
     },
     {
-      "bild": "/img/q-hand.webp",
+      "bild": "/img/foto-hand.webp",
       "beschreibung": "Eine tätowierte Hand hält eine kleine Figur",
       "klein": true
     },
     {
-      "bild": "/img/q-schiff.webp",
+      "bild": "/img/foto-schiff.webp",
       "beschreibung": "Schiffsdeck von oben: Eine Frau sitzt im Schatten auf einer Liege",
       "klein": true
     },
     {
-      "bild": "/img/q-waende.webp",
+      "bild": "/img/foto-waende.webp",
       "beschreibung": "Blick nach oben zwischen zwei Hauswänden",
       "klein": true
     }
